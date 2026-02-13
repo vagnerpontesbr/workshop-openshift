@@ -1,0 +1,3 @@
+# NOTE: Replace this file with the official MongoDB Enterprise Kubernetes Operator CRDs.
+# Download example (pin to Enterprise Operator 1.33.0):
+# https://raw.githubusercontent.com/mongodb/mongodb-enterprise-kubernetes/1.33.0/crds.yaml

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-yourcompany
+  namespace: mongodb-workshop
+data:
+  baseUrl: "http://ops-manager-svc.mongodb-workshop.svc.cluster.local:8080"
+  orgId: "YOUR_ORG_ID"
+  projectName: "your-project"

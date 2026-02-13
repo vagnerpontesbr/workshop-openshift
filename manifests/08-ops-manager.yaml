@@ -1,0 +1,19 @@
+apiVersion: mongodb.com/v1
+kind: MongoDBOpsManager
+metadata:
+  name: ops-manager
+  namespace: mongodb-workshop
+spec:
+  version: 7.0.12
+  backup:
+    enabled: false
+  replicas: 1
+  adminCredentials: ops-manager-admin
+  externalConnectivity:
+    type: OpenShiftRoute
+  applicationDatabase:
+    version: 7.0.12-ent
+    members: 3
+  podSpec:
+    imagePullSecrets:
+      - name: mongodb-pull-secret

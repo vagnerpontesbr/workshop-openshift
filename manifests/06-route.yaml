@@ -1,0 +1,14 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: mongodb
+  namespace: mongodb-workshop
+spec:
+  to:
+    kind: Service
+    name: mongodb
+  port:
+    targetPort: 27017
+  tls:
+    termination: passthrough
+  wildcardPolicy: None

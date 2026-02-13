@@ -1,0 +1,25 @@
+apiVersion: mongodb.com/v1
+kind: MongoDB
+metadata:
+  name: cluster-standalone
+  namespace: mongodb-workshop
+spec:
+  type: Standalone
+  version: 7.0.12
+  opsManager:
+    configMapRef:
+      name: config-yourcompany
+  credentials: secret-yourcompany
+  persistent: true
+  members: 1
+  security:
+    authentication:
+      modes: ["SCRAM"]
+    users:
+      - name: dba
+        db: admin
+        passwordSecretRef:
+          name: mongodb-user-dba
+        roles:
+          - name: root
+            db: admin
